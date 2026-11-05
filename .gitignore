@@ -1,2 +1,5 @@
 # skill-manager machine-local state
 .skill-lock.json
+
+# REA writes .rea.backup copies beside the files it edits
+*.rea.backup
