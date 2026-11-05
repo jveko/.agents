@@ -51,7 +51,7 @@ On each wake: read the lane — `sbx-lane herdr <branch> -- agent read <id> --so
 
 | The lane is | Answer with |
 |---|---|
-| `idle`/`done`, needs its next instruction | `sbx-lane prompt <branch> <lane> "<text>"` (or `--brief <file>`) — it returns once herdr sees the new turn, so re-arm `watch` only after it. Never type a follow-up into the pane |
+| `idle`/`done`, needs its next instruction | `sbx-lane prompt <branch> <lane> "<text>"` (or `--brief <file>`) — it returns once herdr sees the new turn, so re-arm `watch` only after it. Inside herdr the lane's own tab takes the line too: `herdr agent prompt <lane> --wait` forwards it through `sbx-lane prompt` and waits for the agent to take it, so from idle/done it answers `stalled` where the tab refused (a parked lane — wake it with `sbx-lane prompt` first — or a line too long). On a lane already working the gate is met before the line arrives: the tab drops it and `--wait` returns when the running turn ends, so wait for idle (`herdr agent wait <lane>`) or use `sbx-lane prompt`, which refuses. Never type a follow-up into the agent's attached screen |
 | `blocked` on a SELECT or permission dialog | `sbx-lane herdr <branch> -- pane send-keys <pane> enter` **alone** — Enter submits the highlighted option; typed text pollutes or vanishes. Approval-type dialogs are the user's decision: surface them, never auto-answer |
 | `blocked` on a free-text question | `sbx-lane herdr <branch> -- pane send-text <pane> "<answer>"` then `… pane send-keys <pane> enter` (`prompt` refuses a blocked lane and says so) |
 
@@ -98,7 +98,7 @@ Land lanes **one at a time**: each land rebases onto a target that already holds
 | `wt switch --create` / `herdr worktree open` for a sandbox lane | creates the local worktree the repo opted out of | `sbx-lane create` |
 | `wt merge` / `wt remove` on a lane | no worktree to run in; bypasses the sandbox guard | `sbx-lane land` / `sbx-lane remove` |
 | Landing a `working` lane | the rebase rewrites files under the agent | wait for `idle`/`done` |
-| Typing a follow-up into the pane | text typed into an idle input box races herdr's state, and the watcher fires on the turn the lane already finished | `sbx-lane prompt` |
+| Typing a follow-up into the agent's attached screen | text typed into an idle input box races herdr's state, and the watcher fires on the turn the lane already finished | `sbx-lane prompt`, or a line typed into the lane's status tab |
 | Re-sending the brief text when the lane didn't start | it was typed, just not submitted | `spawn` already sends Enter alone; if still idle, read the pane first |
 | Waiting for `create` in the background | the lane isn't spawnable until it returns | run it in the foreground |
 | Spawning after `create` failed on `sandbox-boot` | the agent's config never arrived — an omp lane opens with "No models available" / "No model selected" | report the failed steps it listed; re-run `create` (re-boots) once the cause is fixed, then spawn. A re-run of `sbx-lane spawn <branch> <lane> --brief <file>` adopts the running agent and re-delivers the pointer (an agent already working gets no second pointer) — never type the pointer by hand |
