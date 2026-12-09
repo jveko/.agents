@@ -1,6 +1,6 @@
 ---
 name: herdr-worktrunk
-description: Use when orchestrating git-worktree coding lanes in Herdr: opening a nested worktree workspace, spawning an omp/codex/claude lane, delivering a mission brief, answering a blocked lane (question or approval dialog), landing with wt merge, resolving a lane rebase conflict, tearing down lane workspaces, running a ticket backlog in waves (subagent triage, then batches of lanes), and when herdr agent start fails with invalid_agent_argument or agent_pane_not_found.
+description: "Use when orchestrating git-worktree coding lanes in Herdr: opening a nested worktree workspace, spawning an omp/codex/claude lane, delivering a mission brief, answering a blocked lane (question or approval dialog), landing with wt merge, resolving a lane rebase conflict, tearing down lane workspaces, running a ticket backlog in waves (subagent triage, then batches of lanes), and when herdr agent start fails with invalid_agent_argument or agent_pane_not_found."
 ---
 
 # Herdr + Worktrunk
